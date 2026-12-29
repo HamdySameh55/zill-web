@@ -240,7 +240,7 @@ function SettingsContent() {
           {message}
         </p>
       )}
-    </>
+    </div>
   );
 }
 
