@@ -11,26 +11,52 @@ interface ThemeContextValue {
 const STORAGE_KEY = 'zill-theme';
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-function initialTheme(): Theme {
+function getSystemTheme(): Theme {
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function getSavedTheme(): Theme | null {
   const saved = localStorage.getItem(STORAGE_KEY);
-  const next: Theme = saved === 'light' || saved === 'dark' ? saved : 'light';
-  // Apply before first paint to avoid a flash when a saved theme is restored.
+  return saved === 'light' || saved === 'dark' ? saved : null;
+}
+
+function initialTheme(): Theme {
+  const next = getSavedTheme() ?? getSystemTheme();
+  // Apply before first paint to avoid a flash when a saved/system theme is restored.
   document.documentElement.setAttribute('data-theme', next);
   return next;
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(initialTheme);
+  const [hasManualChoice, setHasManualChoice] = useState<boolean>(() => getSavedTheme() !== null);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem(STORAGE_KEY, theme);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#080e19' : '#f2f7fc');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#080E19' : '#F2F7FC');
   }, [theme]);
 
-  const setTheme = (next: Theme) => setThemeState(next);
-  const toggleTheme = () => setThemeState((prev) => (prev === 'light' ? 'dark' : 'light'));
+  useEffect(() => {
+    if (hasManualChoice) return;
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const apply = () => setThemeState(media.matches ? 'dark' : 'light');
+    apply();
+    media.addEventListener('change', apply);
+    return () => media.removeEventListener('change', apply);
+  }, [hasManualChoice]);
+
+  const setTheme = (next: Theme) => {
+    localStorage.setItem(STORAGE_KEY, next);
+    setHasManualChoice(true);
+    setThemeState(next);
+  };
+  const toggleTheme = () => {
+    const next: Theme = theme === 'light' ? 'dark' : 'light';
+    localStorage.setItem(STORAGE_KEY, next);
+    setHasManualChoice(true);
+    setThemeState(next);
+  };
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>
