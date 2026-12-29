@@ -168,30 +168,15 @@ function SettingsContent() {
           )
         }
       >
-        <div className="settings-row">
-          <div>
-            <strong>{t('pushNotifications')}</strong>
-            <p className="text-muted">{t('notificationEnabledExplanation')}</p>
-          </div>
-          <Switch
-            checked={Boolean(prefs.browserEnabled)}
-            onChange={updatePref('browserEnabled')}
-            label={t('pushNotifications')}
-          />
-        </div>
         <div className="settings-status-row">
           <span className={`status-pill status-pill--${status ?? 'unknown'}`}>
             {statusLabel(t, status)}
           </span>
           <span className="text-secondary">{swText}</span>
         </div>
-        {status === 'unsupported' ? (
-          <p className="text-secondary">{t('testNotSupported')}</p>
-        ) : status === 'enabled' ? (
-          <p className="text-secondary">{t('statusEnabled')}</p>
-        ) : (
-          <p className="text-secondary">{t('notificationDisabledNote')}</p>
-        )}
+        <p className="text-muted">
+          {status === 'unsupported' ? t('testNotSupported') : t('notificationDisabledNote')}
+        </p>
       </Card>
 
       <Card title={t('notificationPreferences')} subtitle={t('prefNote')}>
@@ -212,9 +197,13 @@ function SettingsContent() {
         </div>
       </Card>
 
-      <Card title={t('testNotification')}>
-        <p className="text-secondary">{t('notificationEnabledExplanation')}</p>
+      <Card title={t('testNotification')} subtitle={t('notificationEnabledExplanation')}>
         <Button onClick={handleTest}>{t('sendTest')}</Button>
+        {message && (
+          <p className="settings-message" role="status">
+            {message}
+          </p>
+        )}
       </Card>
 
       <Card title={t('installZill')} subtitle={t('installSectionTitle')}>
@@ -238,12 +227,6 @@ function SettingsContent() {
         </div>
         <p className="text-muted">{t('iosNote')}</p>
       </Card>
-
-      {message && (
-        <p className="settings-message" role="status">
-          {message}
-        </p>
-      )}
     </div>
   );
 }
