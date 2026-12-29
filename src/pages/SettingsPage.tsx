@@ -237,6 +237,10 @@ export function SettingsPage({ mobile }: { mobile: boolean }) {
     return (
       <MobileShell title={t('settings')}>
         <div className="mobile-page">
+          <div>
+            <h1 className="mobile-page__title">{t('settings')}</h1>
+            <p className="mobile-page__subtitle">{t('notificationPreferences')}</p>
+          </div>
           <SettingsContent />
         </div>
       </MobileShell>
