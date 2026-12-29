@@ -228,10 +228,14 @@ function SettingsContent() {
         {installState === 'available' && isInstallPromptSupported() && (
           <Button onClick={handleInstall}>{t('enableInstall')}</Button>
         )}
-        <h3 className="settings-subtitle">{t('androidTitle')}</h3>
-        <p className="settings-steps">{t('androidSteps')}</p>
-        <h3 className="settings-subtitle">{t('iphoneTitle')}</h3>
-        <p className="settings-steps">{t('iphoneSteps')}</p>
+        <div className="settings-install-block">
+          <h3 className="settings-subtitle">{t('androidTitle')}</h3>
+          <p className="settings-steps">{t('androidSteps')}</p>
+        </div>
+        <div className="settings-install-block">
+          <h3 className="settings-subtitle">{t('iphoneTitle')}</h3>
+          <p className="settings-steps">{t('iphoneSteps')}</p>
+        </div>
         <p className="text-muted">{t('iosNote')}</p>
       </Card>
 
