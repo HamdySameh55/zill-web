@@ -13,13 +13,8 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 function initialTheme(): Theme {
   const saved = localStorage.getItem(STORAGE_KEY);
-  const next: Theme =
-    saved === 'light' || saved === 'dark'
-      ? saved
-      : window.matchMedia('(prefers-color-scheme: dark)').matches
-        ? 'dark'
-        : 'light';
-  // Apply before first paint to avoid a light flash when dark mode is stored.
+  const next: Theme = saved === 'light' || saved === 'dark' ? saved : 'light';
+  // Apply before first paint to avoid a flash when a saved theme is restored.
   document.documentElement.setAttribute('data-theme', next);
   return next;
 }
