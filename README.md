@@ -62,3 +62,4 @@ The accounts/caregiver table grids use `minmax(0, 1fr)` for the flexible first c
 ## Notes
 
 Frontend only — all data is local mock data in `src/data/mockData.ts`, no backend or API calls.
+.
