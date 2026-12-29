@@ -1,0 +1,123 @@
+/* ZILL design tokens
+   Light values are taken 1:1 from figma-plugin/code.js (ZILL · Colors).
+   Dark values are derived from the same five brand colors: flat surfaces,
+   one cyan accent (#00E5FF), neutral status tones, no gradients or glow. */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Brand */
+  --brand-deep: #0a1120;
+  --brand-navy: #162238;
+  --brand-cyan: #00e5ff;
+  --brand-black: #000000;
+  --brand-white: #ffffff;
+
+  /* Surfaces */
+  --bg-canvas: #f2f7fc;
+  --bg-sidebar: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-raised: #eef5fc;
+  --bg-input: #f8fbfe;
+  --bg-hero: #f2f7fc;
+
+  /* Borders */
+  --border-subtle: #e2ecf6;
+  --border-strong: #c4d6e8;
+
+  /* Accent */
+  --accent: #00e5ff;
+  --accent-soft: #eef5fc;
+  --accent-border: #c4d6e8;
+  --accent-ink: #00708c;
+  --accent-hover: #3bebff;
+  --accent-pressed: #00c4dc;
+  --text-on-accent: #0a1120;
+
+  /* Text */
+  --text-primary: #0a1120;
+  --text-secondary: #40506a;
+  --text-muted: #5a6e86;
+
+  /* Status — neutral / navy by design (no green, orange or red) */
+  --status-online: #40506a;
+  --status-online-soft: #eef5fc;
+  --status-online-border: #c4d6e8;
+  --status-offline: #5a6e86;
+  --status-offline-soft: #f2f7fc;
+  --status-offline-border: #c4d6e8;
+  --status-danger: #0a1120;
+  --status-danger-solid: #0a1120;
+  --status-danger-hover: #162238;
+  --status-danger-pressed: #000000;
+  --text-on-danger: #ffffff;
+  --status-danger-soft: #eef5fc;
+  --status-danger-border: #c4d6e8;
+  --status-warning: #40506a;
+  --status-warning-soft: #f2f7fc;
+  --status-warning-border: #c4d6e8;
+
+  --overlay-scrim: #0a11206b;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Surfaces derived from brand/deep (#0A1120) and brand/navy (#162238) */
+  --bg-canvas: #080e19;
+  --bg-sidebar: #0e1726;
+  --bg-surface: #101c2e;
+  --bg-raised: #162238;
+  --bg-input: #0c1523;
+  --bg-hero: #0e1726;
+
+  /* Borders */
+  --border-subtle: #1f2f47;
+  --border-strong: #2e4563;
+
+  /* Accent keeps the official cyan; ink flips to cyan for contrast on dark */
+  --accent: #00e5ff;
+  --accent-soft: #0e2a34;
+  --accent-border: #1e5e70;
+  --accent-ink: #00e5ff;
+  --accent-hover: #3bebff;
+  --accent-pressed: #00c4dc;
+  --text-on-accent: #0a1120;
+
+  /* Text */
+  --text-primary: #f2f7fc;
+  --text-secondary: #b4c4d8;
+  --text-muted: #8a9cb4;
+
+  /* Status — still neutral / navy, lifted for dark backgrounds */
+  --status-online: #b4c4d8;
+  --status-online-soft: #142437;
+  --status-online-border: #2a3e58;
+  --status-offline: #8a9cb4;
+  --status-offline-soft: #101c2e;
+  --status-offline-border: #2e4563;
+  --status-danger: #f2f7fc;
+  --status-danger-solid: #e6eef9;
+  --status-danger-hover: #d3e1f2;
+  --status-danger-pressed: #ffffff;
+  --text-on-danger: #0a1120;
+  --status-danger-soft: #182438;
+  --status-danger-border: #344c6b;
+  --status-warning: #b4c4d8;
+  --status-warning-soft: #142437;
+  --status-warning-border: #2e4563;
+
+  --overlay-scrim: #02050abb;
+}
+
+/* Type scale & spacing — shared across both themes */
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 64px;
+}
